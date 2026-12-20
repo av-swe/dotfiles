@@ -102,7 +102,10 @@ source $ZSH/oh-my-zsh.sh
 # - $ZSH_CUSTOM/aliases.zsh
 # - $ZSH_CUSTOM/macos.zsh
 # For a full list of active aliases, run `alias`.
-#
+
+# key bindings
+bindkey "\e[1;3D" backward-word
+bindkey "\e[1;3C" forward-word
 
 # aliases
 # alias zshconfig="mate ~/.zshrc"
