@@ -133,4 +133,15 @@ alias lsa='ls -lah'
 alias md='mkdir -p'
 alias rd='rmdir'
 
+alias nvi='nvim'
+alias mag='magnitude'
+
+# Neovim CLI path
 export PATH=$PATH:$HOME/nvim-macos-arm64/bin
+
+# >>> Magnitude CLI PATH >>>
+case "$PATH" in
+  "$HOME/.magnitude/bin"|"$HOME/.magnitude/bin":*) ;;
+  *) export PATH="$HOME/.magnitude/bin:$PATH" ;;
+esac
+# <<< Magnitude CLI PATH <<<
