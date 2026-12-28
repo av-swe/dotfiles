@@ -132,7 +132,9 @@ alias ls='ls -G'
 alias lsa='ls -lah'
 alias md='mkdir -p'
 alias rd='rmdir'
+alias cat='cat -ns'
 
+alias szh='source ~/.zshrc'
 alias nvi='nvim'
 alias mag='magnitude'
 
@@ -145,3 +147,8 @@ case "$PATH" in
   *) export PATH="$HOME/.magnitude/bin:$PATH" ;;
 esac
 # <<< Magnitude CLI PATH <<<
+
+if [[ -o interactive ]]; then 
+  fastfetch
+fi
+eval "$(mise activate zsh)"
