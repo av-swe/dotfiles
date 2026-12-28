@@ -128,6 +128,7 @@ alias _='sudo'
 alias l='ls -lah'
 alias la='ls -lAh'
 alias ll='ls -lh'
+alias llr='ls -lhR'
 alias ls='ls -G'
 alias lsa='ls -lah'
 alias md='mkdir -p'
@@ -140,6 +141,7 @@ alias mag='magnitude'
 
 # Neovim CLI path
 export PATH=$PATH:$HOME/nvim-macos-arm64/bin
+export PATH=$PATH:$HOME/nvim-linux-x86_64/bin
 
 # >>> Magnitude CLI PATH >>>
 case "$PATH" in
@@ -148,7 +150,38 @@ case "$PATH" in
 esac
 # <<< Magnitude CLI PATH <<<
 
-if [[ -o interactive ]]; then 
-  fastfetch
+# clip copy/paste
+alias pbcopy='wl-copy'
+alias pbpaste='wl-paste'
+
+# for system perf
+alias topcpu='top -o %CPU'
+alias topmem='top -o %MEM'
+alias ff='fastfetch | grep %'
+dmem() {
+   echo "==== System & Kernel Memory ===="
+   grep -E "MemTotal|MemAvailable|AnonPages|Shmem|Slab|SReclaimable|SUnreclaim|KernelStack|PageTables|VmallocUsed|Percpu|Unevictable|Mlocked|HardwareCorrupted|CmaTotal|CmaFree" /proc/meminfo | awk '
+   {printf "%-18s %10.f MB\n", $1, $2/1024}'
+   echo -e "\n==== ZRAM Swap ===="
+   zramctl
+   echo -e "\n==== Intel xe GPU clients (/dri/1) ===="
+   sudo cat /sys/kernel/debug/dri/1/clients
+}
+psm() {
+  ps -eo pid,ppid,rss,vsz,comm --sort=-rss | awk '
+    NR==1 { printf "%-8s %-8s %10s %10s %s\n", $1, $2, "RSS(MB)", "VSZ(MB)", $5 }
+    NR>1  { printf "%-8s %-8s %10.1f %10.1f %s\n", $1, $2, $3/1024, $4/1024, $5 }
+  ' | head -n "${1:-10}"
+}
+
+# luakit
+alias og='luakit https://google.com &'
+alias ol='luakit http://127.0.0.1:8000 &'
+alias oc='luakit http://127.0.0.1:8188 &'
+
+# for terminal colors
+alias ls='ls --color=auto'
+
+if [[ -o interactive ]]; then
+    fastfetch
 fi
-eval "$(mise activate zsh)"
